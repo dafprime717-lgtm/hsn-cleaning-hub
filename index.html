@@ -956,7 +956,7 @@ const STORAGE_URL_KEY = 'hsn_hub_script_url_v1';
 const STORAGE_CACHE_KEY = 'hsn_hub_cache_v1';
 
 const SAMPLE_DATA = {
-  reportDate: '2026-11-30',
+  reportDate: new Date().toISOString().slice(0, 10),
   rows: [
     { property: 'LA CASA DI BRUNO', cleaner: 'RASHMI', status: 'SUBMITTED', timestamp: '30/11/2026 10:22:14', doubleSet: 5, singleSet: 3, towelSet: 10, footTowel: 4, pillowCase: 6, supplies: '', specialItems: 'TEA BAGS', notes: 'CHECKED ALL & NOTHING TO REPORT', type: 'B&B', readyFor: '4 PAX', bedDouble: '2', bedSingle: '1', bedBaby: '', dirtyStuff: 'NO' },
     { property: 'IL CONVENTO', cleaner: 'RASHMI', status: 'PENDING', timestamp: '29/11/2026 12:05:11', doubleSet: 2, singleSet: 4, towelSet: 6, footTowel: 2, pillowCase: 4, supplies: '', specialItems: '', notes: 'CHECKED ALL & NOTHING TO REPORT', type: 'B&B', readyFor: '6 PAX', bedDouble: '1', bedSingle: '4', bedBaby: '', dirtyStuff: 'NO' },
@@ -1081,7 +1081,7 @@ function renderKPIs() {
     sum + toNum(r.doubleSet) + toNum(r.singleSet) + toNum(r.towelSet) + toNum(r.footTowel) + toNum(r.pillowCase)
   ), 0);
 
-  document.getElementById('reportDateDisplay').textContent = state.reportDate || '2026-11-30';
+  document.getElementById('reportDateDisplay').textContent = state.reportDate || new Date().toISOString().slice(0, 10);
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi-card">
       <div class="kpi-label">Properties</div>
