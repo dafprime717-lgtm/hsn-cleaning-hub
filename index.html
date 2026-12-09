@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>HSN CLEANED REPORT — Daily Operations Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --line: #E2E8F0;
+    --navy: #1E3A8A;
+    --navy-2: #172554;
+    --navy-soft: #EFF6FF;
+    --green-bg: #DCFCE7;
+    --green-ink: #166534;
+    --green-line: #86EFAC;
+    --red-bg: #FEE2E2;
+    --red-ink: #991B1B;
+    --red-line: #FCA5A5;
+    --amber-bg: #FEF3C7;
+    --amber-ink: #92400E;
+    --amber-line: #FCD34D;
+    --blue-bg: #DBEAFE;
+    --blue-ink: #1E40AF;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding-bottom: 88px;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Top App Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(135deg, var(--navy-2) 0%, var(--navy) 100%);
+    color: #fff;
+    padding: 14px 16px;
+    box-shadow: 0 4px 16px rgba(23, 37, 84, 0.22);
+  }
+
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+
+  .brand-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ADE80;
+    display: inline-block;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    font-family: inherit;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--navy-2);
+  }
+
+  .btn-success {
+    background: #15803D;
+    color: #fff;
+  }
+
+  .btn-success:hover {
+    background: #166534;
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  .btn-outline:hover {
+    background: #F8FAFC;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .kpi-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi-card.alert-card {
+    border-color: var(--red-line);
+    background: #FFFBFB;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+  }
+
+  .kpi-value {
+    margin-top: 4px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .kpi-card.alert-card .kpi-value {
+    color: var(--red-ink);
+  }
+
+  .kpi-meta {
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* Controls Bar */
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .controls-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1 1 240px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 10px 12px 10px 36px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+    font-family: inherit;
+    background: #F8FAFC;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--navy);
+    background: #fff;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .filter-select {
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-family: inherit;
+    background: #F8FAFC;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .chips {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #F8FAFC;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .chip.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .chip.chip-alert.active {
+    background: #B91C1C;
+    border-color: #B91C1C;
+    color: #fff;
+  }
+
+  /* Property Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .prop-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prop-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    border-color: #CBD5E1;
+  }
+
+  .prop-card.dirty-yes {
+    border-left: 5px solid #DC2626;
+    background: #FFFDFD;
+  }
+
+  .prop-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .prop-name {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .prop-sub {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .cleaner-tag {
+    background: #F1F5F9;
+    color: #334155;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+
+  .type-tag {
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+
+  .status-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  .status-submitted {
+    background: var(--green-bg);
+    color: var(--green-ink);
+  }
+
+  .status-pending {
+    background: var(--red-bg);
+    color: var(--red-ink);
+  }
+
+  .dirty-badge {
+    background: var(--red-bg);
+    color: var(--red-ink);
+    border: 1px solid var(--red-line);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+
+  .linen-strip {
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    text-align: center;
+  }
+
+  .linen-box {
+    background: #F8FAFC;
+    border-radius: 8px;
+    padding: 5px 4px;
+  }
+
+  .linen-box.has-val {
+    background: var(--blue-bg);
+  }
+
+  .linen-num {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .linen-box.has-val .linen-num {
+    color: var(--blue-ink);
+  }
+
+  .linen-lbl {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .info-pills {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .info-note {
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    line-height: 1.4;
+  }
+
+  .note-supply {
+    background: var(--amber-bg);
+    color: var(--amber-ink);
+    font-weight: 500;
+  }
+
+  .note-ready {
+    background: #E0F2FE;
+    color: #075985;
+    font-weight: 500;
+  }
+
+  .note-problem {
+    background: #FEF2F2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+    font-weight: 500;
+  }
+
+  /* WhatsApp & Schedule Cards */
+  .wa-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  @media (max-width: 820px) {
+    .wa-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .panel-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .wa-box {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--ink);
+    max-height: 360px;
+    overflow-y: auto;
+  }
+
+  .btn-row {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .schedule-group {
+    margin-bottom: 14px;
+  }
+
+  .schedule-cleaner-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .task-item {
+    background: #F8FAFC;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    font-size: 13px;
+  }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .nav-btn.active {
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .nav-icon {
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: #fff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 540px;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    padding: 18px;
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .close-btn {
+    background: #F1F5F9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .detail-box {
+    background: #F8FAFC;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+
+  .detail-key {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .detail-val {
+    margin-top: 3px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+
+  .text-input, .code-area {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    background: #F8FAFC;
+  }
+
+  .code-area {
+    font-family: ui-monospace, monospace;
+    font-size: 11.5px;
+    min-height: 150px;
+    line-height: 1.45;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 78px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0F172A;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 70;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">HSN</div>
+      <div>
+        <h1 class="brand-title">HSN CLEANED REPORT</h1>
+        <div class="brand-sub">
+          <span class="live-dot"></span>
+          <span id="sourceLabel">Sample / Offline Ready</span>
+          <span>•</span>
+          <span>Report Date: <strong id="reportDateDisplay" class="tabular">2026-11-30</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" onclick="syncSheet()" title="Sync from Google Sheet">↻ Sync</button>
+      <button class="btn btn-ghost" onclick="openConnectModal()">⚙ Connect Sheet</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- KPI Summary -->
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- Tab 1: Reports -->
+  <section id="view-reports">
+    <div class="controls">
+      <div class="controls-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search apartment or B&B..." oninput="render()" />
+        </div>
+        <select id="cleanerFilter" class="filter-select" onchange="render()">
+          <option value="ALL">All Cleaners</option>
+        </select>
+      </div>
+      <div class="chips" id="statusChips">
+        <button class="chip active" data-filter="ALL" onclick="setFilter('ALL', this)">All</button>
+        <button class="chip" data-filter="SUBMITTED" onclick="setFilter('SUBMITTED', this)">Submitted</button>
+        <button class="chip" data-filter="PENDING" onclick="setFilter('PENDING', this)">Pending</button>
+        <button class="chip chip-alert" data-filter="DIRTY" onclick="setFilter('DIRTY', this)">Dirty Stuff = YES</button>
+        <button class="chip" data-filter="SUPPLIES" onclick="setFilter('SUPPLIES', this)">Supplies / Notes</button>
+      </div>
+    </div>
+    <div class="cards-grid" id="reportsCards"></div>
+  </section>
+
+  <!-- Tab 2: Dirty Stuff & Supplies -->
+  <section id="view-alerts" style="display:none;">
+    <div class="panel" style="margin-bottom:14px;">
+      <div class="panel-head">
+        <h2 class="panel-title">🚨 Dirty Stuff Inside = YES</h2>
+        <span id="dirtyCountBadge" class="dirty-badge">0 Properties</span>
+      </div>
+      <div id="dirtyList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">📦 Needed Supplies, Special Items & Notes</h2>
+      </div>
+      <div id="suppliesList"></div>
+    </div>
+  </section>
+
+  <!-- Tab 3: WhatsApp Dispatch -->
+  <section id="view-whatsapp" style="display:none;">
+    <div class="wa-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">✅ Form Submit Report</h2>
+        </div>
+        <div id="waSubmitPreview" class="wa-box"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyText('waSubmitPreview')">📋 Copy Message</button>
+          <button class="btn btn-success" onclick="openWhatsAppFromBox('waSubmitPreview')">💬 Open WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">🧺 Dirty Stuff Pickup Report</h2>
+        </div>
+        <div id="waDirtyPreview" class="wa-box"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyText('waDirtyPreview')">📋 Copy Message</button>
+          <button class="btn btn-success" onclick="openWhatsAppFromBox('waDirtyPreview')">💬 Open WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 4: Schedule -->
+  <section id="view-schedule" style="display:none;">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">🗓 Daily Cleaning Schedule</h2>
+        <button class="btn btn-outline" onclick="copyAllSchedule()">📋 Copy All Schedule</button>
+      </div>
+      <div id="scheduleContent"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="reports" onclick="switchTab('reports', this)">
+    <span class="nav-icon">📋</span>
+    <span>Reports</span>
+  </button>
+  <button class="nav-btn" data-tab="alerts" onclick="switchTab('alerts', this)">
+    <span class="nav-icon">🚨</span>
+    <span>Dirty & Stock</span>
+  </button>
+  <button class="nav-btn" data-tab="whatsapp" onclick="switchTab('whatsapp', this)">
+    <span class="nav-icon">💬</span>
+    <span>WhatsApp</span>
+  </button>
+  <button class="nav-btn" data-tab="schedule" onclick="switchTab('schedule', this)">
+    <span class="nav-icon">🗓</span>
+    <span>Schedule</span>
+  </button>
+</nav>
+
+<!-- Detail Modal -->
+<div class="modal-backdrop" id="detailModal" onclick="closeModalOnBackdrop(event, 'detailModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalTitle">Property Details</h3>
+      <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Connect Google Sheet Modal -->
+<div class="modal-backdrop" id="connectModal" onclick="closeModalOnBackdrop(event, 'connectModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title">Connect Live Google Sheet</h3>
+      <button class="close-btn" onclick="closeModal('connectModal')">✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">
+      Paste your deployed <strong>Google Apps Script Web App URL</strong> (<code>/exec</code>) to load live rows from <code>DAILY REPORTS</code> and <code>DAILY SCHEDULE</code>.
+    </p>
+    <label class="field-label" for="scriptUrlInput">Apps Script Web App URL</label>
+    <input id="scriptUrlInput" class="text-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+    <div class="btn-row" style="margin-top:12px;">
+      <button class="btn btn-primary" onclick="saveScriptUrl()">Save & Sync Now</button>
+      <button class="btn btn-outline" onclick="clearScriptUrl()">Use Sample Data</button>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
+    <label class="field-label">Apps Script Code (<code>Code.gs</code>)</label>
+    <textarea class="code-area" readonly id="appsScriptCode">function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const daily = ss.getSheetByName('DAILY REPORTS');
+  const sched = ss.getSheetByName('DAILY SCHEDULE');
+
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      updatedAt: new Date().toISOString(),
+      rows: daily ? daily.getDataRange().getDisplayValues() : [],
+      schedule: sched ? sched.getDataRange().getDisplayValues() : []
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="copyText('appsScriptCode')">📋 Copy Apps Script Code</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const STORAGE_URL_KEY = 'hsn_hub_script_url_v1';
+const STORAGE_CACHE_KEY = 'hsn_hub_cache_v1';
+
+const SAMPLE_DATA = {
+  reportDate: '2026-11-30',
+  rows: [
+    { property: 'LA CASA DI BRUNO', cleaner: 'RASHMI', status: 'SUBMITTED', timestamp: '30/11/2026 10:22:14', doubleSet: 5, singleSet: 3, towelSet: 10, footTowel: 4, pillowCase: 6, supplies: '', specialItems: 'TEA BAGS', notes: 'CHECKED ALL & NOTHING TO REPORT', type: 'B&B', readyFor: '4 PAX', bedDouble: '2', bedSingle: '1', bedBaby: '', dirtyStuff: 'NO' },
+    { property: 'IL CONVENTO', cleaner: 'RASHMI', status: 'PENDING', timestamp: '29/11/2026 12:05:11', doubleSet: 2, singleSet: 4, towelSet: 6, footTowel: 2, pillowCase: 4, supplies: '', specialItems: '', notes: 'CHECKED ALL & NOTHING TO REPORT', type: 'B&B', readyFor: '6 PAX', bedDouble: '1', bedSingle: '4', bedBaby: '', dirtyStuff: 'NO' },
+    { property: 'A CASA DEL PRINCIPE', cleaner: 'ARAVIN', status: 'SUBMITTED', timestamp: '30/11/2026 11:40:22', doubleSet: 4, singleSet: 2, towelSet: 8, footTowel: 3, pillowCase: 5, supplies: '', specialItems: '', notes: 'CHECKED ALL & NOTHING TO REPORT', type: 'APARTMENT', readyFor: '4 PAX', bedDouble: '2', bedSingle: '', bedBaby: '1', dirtyStuff: 'YES' },
+    { property: 'DOMUS TUFACEE', cleaner: 'ARAVIN', status: 'PENDING', timestamp: '27/11/2026 15:56:34', doubleSet: 2, singleSet: 1, towelSet: 4, footTowel: 2, pillowCase: 3, supplies: '', specialItems: '', notes: 'CHECKED ALL & NOTHING TO REPORT', type: 'APARTMENT', readyFor: '3 PAX', bedDouble: '1', bedSingle: '1', bedBaby: '', dirtyStuff: 'NO' },
+    { property: 'WATERFRONT RIVIERA', cleaner: 'PIUMAL', status: 'PENDING', timestamp: '29/11/2026 12:32:44', doubleSet: 3, singleSet: 1, towelSet: 7, footTowel: 2, pillowCase: 12, supplies: 'TOILET PAPER, Anti muffa', specialItems: 'CORNETTI', notes: 'The light near room 2 / small tea spoons', type: 'APARTMENT', readyFor: '5 PAX', bedDouble: '1', bedSingle: '3', bedBaby: '', dirtyStuff: 'NO' },
+    { property: 'SANCTA NOLANA', cleaner: 'DULAJ', status: 'PENDING', timestamp: '29/11/2026 13:05:10', doubleSet: 1, singleSet: 1, towelSet: 2, footTowel: 4, pillowCase: 6, supplies: '', specialItems: '', notes: 'CHECKED ALL & NOTHING TO REPORT', type: 'B&B', readyFor: '2 PAX', bedDouble: '1', bedSingle: '', bedBaby: '', dirtyStuff: 'NO' },
+    { property: 'MAISON POCHET', cleaner: 'SANDUN', status: 'PENDING', timestamp: '28/11/2026 14:05:44', doubleSet: 1, singleSet: 0, towelSet: 2, footTowel: 1, pillowCase: 2, supplies: 'TOILET PAPER, WELCOME KIT, SMALL BAGS, MEDIUM BAGS, DUVET (M1)', specialItems: 'CAFFE PODS', notes: 'CHECKED ALL & NOTHING TO REPORT', type: 'APARTMENT', readyFor: '2 PAX', bedDouble: '1', bedSingle: '', bedBaby: '', dirtyStuff: 'NO' },
+    { property: 'DELUXE POCHET', cleaner: 'DULAJ', status: 'PENDING', timestamp: '28/11/2026 16:14:05', doubleSet: 1, singleSet: 0, towelSet: 2, footTowel: 0, pillowCase: 2, supplies: 'TOILET PAPER, WELCOME KIT', specialItems: 'CAFFE PODS', notes: 'CHECKED ALL & NOTHING TO REPORT', type: 'APARTMENT', readyFor: '2 PAX', bedDouble: '1', bedSingle: '', bedBaby: '', dirtyStuff: 'NO' },
+    { property: 'TOLEDO TOFA', cleaner: 'DULAJ', status: 'SUBMITTED', timestamp: '30/11/2026 12:18:09', doubleSet: 3, singleSet: 2, towelSet: 6, footTowel: 2, pillowCase: 4, supplies: 'HAND SOAP', specialItems: '', notes: 'CHECKED ALL & NOTHING TO REPORT', type: 'APARTMENT', readyFor: '4 PAX', bedDouble: '1', bedSingle: '2', bedBaby: '', dirtyStuff: 'YES' }
+  ],
+  schedule: [
+    { cleaner: 'RASHMI', room: 'LA CASA DI BRUNO', note: 'Check-out 10:30 • Refill tea bags' },
+    { cleaner: 'RASHMI', room: 'IL CONVENTO', note: 'Set 4 single beds for group arrival' },
+    { cleaner: 'ARAVIN', room: 'A CASA DEL PRINCIPE', note: 'Prepare baby cot + pick up dirty laundry' },
+    { cleaner: 'DULAJ', room: 'TOLEDO TOFA', note: 'Dirty stuff pickup + hand soap refill' },
+    { cleaner: 'SANDUN', room: 'MAISON POCHET', note: 'Deliver welcome kit & medium bags' }
+  ]
+};
+
+let state = {
+  tab: 'reports',
+  filter: 'ALL',
+  search: '',
+  cleaner: 'ALL',
+  reportDate: SAMPLE_DATA.reportDate,
+  rows: [...SAMPLE_DATA.rows],
+  schedule: [...SAMPLE_DATA.schedule]
+};
+
+function init() {
+  const cached = localStorage.getItem(STORAGE_CACHE_KEY);
+  if (cached) {
+    try {
+      const parsed = JSON.parse(cached);
+      if (parsed && Array.isArray(parsed.rows) && parsed.rows.length) {
+        state.rows = parsed.rows;
+        state.schedule = parsed.schedule || [];
+        state.reportDate = parsed.reportDate || SAMPLE_DATA.reportDate;
+        document.getElementById('sourceLabel').textContent = 'Cached Sheet Data';
+      }
+    } catch (e) {}
+  }
+  populateCleanerDropdown();
+  render();
+  const savedUrl = localStorage.getItem(STORAGE_URL_KEY);
+  if (savedUrl) {
+    syncSheet(true);
+  }
+}
+
+function populateCleanerDropdown() {
+  const select = document.getElementById('cleanerFilter');
+  const current = select.value || 'ALL';
+  const cleaners = [...new Set(state.rows.map(r => (r.cleaner || '').trim()).filter(Boolean))].sort();
+  select.innerHTML = '<option value="ALL">All Cleaners</option>' +
+    cleaners.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  if ([...select.options].some(o => o.value === current)) {
+    select.value = current;
+  }
+}
+
+function switchTab(tabName, btnEl) {
+  state.tab = tabName;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  document.getElementById('view-reports').style.display = tabName === 'reports' ? '' : 'none';
+  document.getElementById('view-alerts').style.display = tabName === 'alerts' ? '' : 'none';
+  document.getElementById('view-whatsapp').style.display = tabName === 'whatsapp' ? '' : 'none';
+  document.getElementById('view-schedule').style.display = tabName === 'schedule' ? '' : 'none';
+  render();
+}
+
+function setFilter(filterKey, el) {
+  state.filter = filterKey;
+  document.querySelectorAll('#statusChips .chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  render();
+}
+
+function toNum(v) {
+  const n = parseFloat(String(v || '').replace(/[^\d.-]/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function isDirtyYes(r) {
+  return String(r.dirtyStuff || '').trim().toUpperCase() === 'YES';
+}
+
+function hasSuppliesOrNotes(r) {
+  const n = String(r.notes || '').trim().toUpperCase();
+  const meaningfulNote = n && !n.includes('NOTHING TO REPORT');
+  return Boolean(String(r.supplies || '').trim() || String(r.specialItems || '').trim() || meaningfulNote);
+}
+
+function getFilteredRows() {
+  const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+  const cleanerVal = document.getElementById('cleanerFilter')?.value || 'ALL';
+
+  return state.rows.filter(r => {
+    if (!r.property) return false;
+    if (cleanerVal !== 'ALL' && String(r.cleaner || '').trim() !== cleanerVal) return false;
+    if (q) {
+      const hay = `${r.property} ${r.cleaner} ${r.supplies} ${r.specialItems} ${r.notes} ${r.type}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    if (state.filter === 'SUBMITTED') return String(r.status).toUpperCase() === 'SUBMITTED';
+    if (state.filter === 'PENDING') return String(r.status).toUpperCase() !== 'SUBMITTED';
+    if (state.filter === 'DIRTY') return isDirtyYes(r);
+    if (state.filter === 'SUPPLIES') return hasSuppliesOrNotes(r);
+    return true;
+  });
+}
+
+function renderKPIs() {
+  const activeRows = state.rows.filter(r => r.property);
+  const total = activeRows.length;
+  const submitted = activeRows.filter(r => String(r.status).toUpperCase() === 'SUBMITTED').length;
+  const pending = total - submitted;
+  const dirtyCount = activeRows.filter(isDirtyYes).length;
+  const totalLinen = activeRows.reduce((sum, r) => (
+    sum + toNum(r.doubleSet) + toNum(r.singleSet) + toNum(r.towelSet) + toNum(r.footTowel) + toNum(r.pillowCase)
+  ), 0);
+
+  document.getElementById('reportDateDisplay').textContent = state.reportDate || '2026-11-30';
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">Properties</div>
+      <div class="kpi-value tabular">${total}</div>
+      <div class="kpi-meta">Monitored units</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Submitted</div>
+      <div class="kpi-value tabular" style="color:#15803D;">${submitted}</div>
+      <div class="kpi-meta">${total ? Math.round((submitted / total) * 100) : 0}% completed</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Pending</div>
+      <div class="kpi-value tabular" style="color:#B91C1C;">${pending}</div>
+      <div class="kpi-meta">Awaiting report</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Linen</div>
+      <div class="kpi-value tabular">${totalLinen}</div>
+      <div class="kpi-meta">Sets & pieces</div>
+    </div>
+    <div class="kpi-card alert-card">
+      <div class="kpi-label">Dirty Stuff = YES</div>
+      <div class="kpi-value tabular">${dirtyCount}</div>
+      <div class="kpi-meta">Pickup required</div>
+    </div>
+  `;
+}
+
+function renderReportsCards() {
+  const list = getFilteredRows();
+  const container = document.getElementById('reportsCards');
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No matching properties found.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((r, idx) => {
+    const isSub = String(r.status).toUpperCase() === 'SUBMITTED';
+    const dirty = isDirtyYes(r);
+    const n = String(r.notes || '').trim();
+    const showNote = n && !n.toUpperCase().includes('NOTHING TO REPORT');
+
+    return `
+      <article class="prop-card ${dirty ? 'dirty-yes' : ''}" onclick="openPropertyModal('${encodeURIComponent(r.property)}')">
+        <div class="prop-top">
+          <div>
+            <h3 class="prop-name">${escapeHtml(r.property)}</h3>
+            <div class="prop-sub">
+              ${r.cleaner ? `<span class="cleaner-tag">${escapeHtml(r.cleaner)}</span>` : ''}
+              ${r.type ? `<span class="type-tag">${escapeHtml(r.type)}</span>` : ''}
+              ${dirty ? `<span class="dirty-badge">DIRTY STUFF: YES</span>` : ''}
+              ${r.timestamp ? `<span class="tabular">🕒 ${escapeHtml(r.timestamp)}</span>` : ''}
+            </div>
+          </div>
+          <span class="status-pill ${isSub ? 'status-submitted' : 'status-pending'}">${isSub ? 'SUBMITTED' : 'PENDING'}</span>
+        </div>
+
+        <div class="linen-strip tabular">
+          ${renderLinenBox('Double', r.doubleSet)}
+          ${renderLinenBox('Single', r.singleSet)}
+          ${renderLinenBox('Towel', r.towelSet)}
+          ${renderLinenBox('Foot', r.footTowel)}
+          ${renderLinenBox('Pillow', r.pillowCase)}
+        </div>
+
+        ${(r.supplies || r.specialItems || r.readyFor || showNote) ? `
+          <div class="info-pills">
+            ${r.readyFor ? `<div class="info-note note-ready">🛏 Ready for: <strong>${escapeHtml(r.readyFor)}</strong>${r.bedDouble || r.bedSingle || r.bedBaby ? ` • Beds: D(${r.bedDouble || 0}) S(${r.bedSingle || 0}) Cot(${r.bedBaby || 0})` : ''}</div>` : ''}
+            ${r.supplies ? `<div class="info-note note-supply">🧴 Supplies: ${escapeHtml(r.supplies)}</div>` : ''}
+            ${r.specialItems ? `<div class="info-note note-supply">✨ Special: ${escapeHtml(r.specialItems)}</div>` : ''}
+            ${showNote ? `<div class="info-note note-problem">⚠ Note: ${escapeHtml(n)}</div>` : ''}
+          </div>
+        ` : ''}
+      </article>
+    `;
+  }).join('');
+}
+
+function renderLinenBox(label, val) {
+  const num = toNum(val);
+  const has = num > 0;
+  return `
+    <div class="linen-box ${has ? 'has-val' : ''}">
+      <div class="linen-num">${val !== '' && val !== undefined && val !== null ? escapeHtml(String(val)) : '0'}</div>
+      <div class="linen-lbl">${label}</div>
+    </div>
+  `;
+}
+
+function renderAlertsTab() {
+  const activeRows = state.rows.filter(r => r.property);
+  const dirtyRows = activeRows.filter(isDirtyYes);
+  document.getElementById('dirtyCountBadge').textContent = `${dirtyRows.length} ${dirtyRows.length === 1 ? 'Property' : 'Properties'}`;
+
+  document.getElementById('dirtyList').innerHTML = dirtyRows.length
+    ? dirtyRows.map(r => `
+        <div class="task-item" style="border-left:4px solid #DC2626;background:#FFFDFD;" onclick="openPropertyModal('${encodeURIComponent(r.property)}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${escapeHtml(r.property)}</strong>
+            <span class="dirty-badge">DIRTY STUFF = YES</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+            Cleaner: <strong>${escapeHtml(r.cleaner || '-')}</strong> • Last Submit: ${escapeHtml(r.timestamp || '-')}
+          </div>
+        </div>
+      `).join('')
+    : `<div class="empty-state">No properties marked with Dirty Stuff = YES today.</div>`;
+
+  const stockRows = activeRows.filter(hasSuppliesOrNotes);
+  document.getElementById('suppliesList').innerHTML = stockRows.length
+    ? stockRows.map(r => `
+        <div class="task-item" onclick="openPropertyModal('${encodeURIComponent(r.property)}')">
+          <strong>${escapeHtml(r.property)}</strong> <span class="cleaner-tag">${escapeHtml(r.cleaner || '')}</span>
+          ${r.supplies ? `<div class="info-note note-supply" style="margin-top:6px;">🧴 Supplies: ${escapeHtml(r.supplies)}</div>` : ''}
+          ${r.specialItems ? `<div class="info-note note-supply" style="margin-top:6px;">✨ Special Items: ${escapeHtml(r.specialItems)}</div>` : ''}
+          ${r.notes && !String(r.notes).toUpperCase().includes('NOTHING TO REPORT') ? `<div class="info-note note-problem" style="margin-top:6px;">⚠ Note: ${escapeHtml(r.notes)}</div>` : ''}
+        </div>
+      `).join('')
+    : `<div class="empty-state">No supply requests or special notes reported.</div>`;
+}
+
+function buildWhatsAppMessages() {
+  const activeRows = state.rows.filter(r => r.property);
+  const dateStr = state.reportDate || new Date().toLocaleDateString('en-GB');
+
+  const submittedRows = activeRows.filter(r => String(r.status).toUpperCase() === 'SUBMITTED');
+  const submitLines = submittedRows.length
+    ? submittedRows.map(r => `• *${r.property}*
+   _${r.cleaner || 'STAFF'} | SUBMITTED_`).join('
+')
+    : '• _No forms submitted yet_';
+
+  const submitMsg = `*FORM SUBMIT REPORT*
+${dateStr}
+
+${submitLines}
+
+*PLEASE SUBMIT THE FORM IF NOT SUBMITTED STILL.*`;
+
+  const dirtyRows = activeRows.filter(isDirtyYes);
+  const dirtyLines = dirtyRows.length
+    ? dirtyRows.map(r => {
+        const shortDate = (r.timestamp || '').split(' ')[0] || dateStr;
+        return `• *${r.property}*
+   _${r.cleaner || 'STAFF'} | ${shortDate} | DIRTY STUFF INSIDE_`;
+      }).join('
+')
+    : '• _No dirty stuff to pick up today_';
+
+  const dirtyFooter = dirtyRows.length ? '*PICKUP NEEDED FOR DIRTY STUFF.*' : '*NO ACTION REQUIRED FOR PICKUP.*';
+  const dirtyMsg = `*DIRTY STUFF PICKUP REPORT*
+${dateStr}
+
+${dirtyLines}
+
+${dirtyFooter}`;
+
+  document.getElementById('waSubmitPreview').textContent = submitMsg;
+  document.getElementById('waDirtyPreview').textContent = dirtyMsg;
+}
+
+function renderScheduleTab() {
+  const container = document.getElementById('scheduleContent');
+  if (!state.schedule || !state.schedule.length) {
+    container.innerHTML = `<div class="empty-state">No schedule rows available. Connect your Google Sheet to sync <code>DAILY SCHEDULE</code>.</div>`;
+    return;
+  }
+
+  const grouped = {};
+  state.schedule.forEach(item => {
+    const key = (item.cleaner || 'UNASSIGNED').trim();
+    if (!grouped[key]) grouped[key] = [];
+    grouped[key].push(item);
+  });
+
+  container.innerHTML = Object.entries(grouped).map(([cleaner, items]) => `
+    <div class="schedule-group">
+      <div class="schedule-cleaner-title">
+        <span>👤 ${escapeHtml(cleaner)}</span>
+        <span class="cleaner-tag">${items.length} ${items.length === 1 ? 'task' : 'tasks'}</span>
+      </div>
+      ${items.map(it => `
+        <div class="task-item">
+          <strong>${escapeHtml(it.room || '')}</strong>
+          ${it.note ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;">${escapeHtml(it.note)}</div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function copyAllSchedule() {
+  const lines = state.schedule.map(it => `• *${it.room || ''}* (${it.cleaner || ''})${it.note ? ` — _${it.note}_` : ''}`);
+  copyRawText(`*DAILY SCHEDULE*
+${state.reportDate}
+
+${lines.join('
+')}`);
+}
+
+function openPropertyModal(encodedName) {
+  const propName = decodeURIComponent(encodedName);
+  const r = state.rows.find(x => x.property === propName);
+  if (!r) return;
+
+  document.getElementById('modalTitle').textContent = r.property;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="detail-grid">
+      <div class="detail-box"><div class="detail-key">Cleaner</div><div class="detail-val">${escapeHtml(r.cleaner || '-')}</div></div>
+      <div class="detail-box"><div class="detail-key">Status</div><div class="detail-val">${escapeHtml(r.status || 'PENDING')}</div></div>
+      <div class="detail-box"><div class="detail-key">Property Type</div><div class="detail-val">${escapeHtml(r.type || '-')}</div></div>
+      <div class="detail-box"><div class="detail-key">Dirty Stuff Inside</div><div class="detail-val" style="color:${isDirtyYes(r) ? '#B91C1C' : '#166534'}">${escapeHtml(r.dirtyStuff || 'NO')}</div></div>
+      <div class="detail-box"><div class="detail-key">Last Submit</div><div class="detail-val tabular">${escapeHtml(r.timestamp || '-')}</div></div>
+      <div class="detail-box"><div class="detail-key">Ready For</div><div class="detail-val">${escapeHtml(r.readyFor || '-')}</div></div>
+    </div>
+    <div class="detail-grid" style="grid-template-columns:repeat(5,1fr);">
+      <div class="detail-box"><div class="detail-key">Double</div><div class="detail-val tabular">${escapeHtml(String(r.doubleSet || 0))}</div></div>
+      <div class="detail-box"><div class="detail-key">Single</div><div class="detail-val tabular">${escapeHtml(String(r.singleSet || 0))}</div></div>
+      <div class="detail-box"><div class="detail-key">Towel</div><div class="detail-val tabular">${escapeHtml(String(r.towelSet || 0))}</div></div>
+      <div class="detail-box"><div class="detail-key">Foot</div><div class="detail-val tabular">${escapeHtml(String(r.footTowel || 0))}</div></div>
+      <div class="detail-box"><div class="detail-key">Pillow</div><div class="detail-val tabular">${escapeHtml(String(r.pillowCase || 0))}</div></div>
+    </div>
+    <div class="detail-box" style="margin-bottom:8px;">
+      <div class="detail-key">Bed Arrangement</div>
+      <div class="detail-val">Double: ${escapeHtml(r.bedDouble || '-')} • Single: ${escapeHtml(r.bedSingle || '-')} • Baby Cot: ${escapeHtml(r.bedBaby || '-')}</div>
+    </div>
+    <div class="detail-box" style="margin-bottom:8px;">
+      <div class="detail-key">Needed Cleaning Supplies</div>
+      <div class="detail-val">${escapeHtml(r.supplies || 'None')}</div>
+    </div>
+    <div class="detail-box" style="margin-bottom:8px;">
+      <div class="detail-key">Special / Unique Items</div>
+      <div class="detail-val">${escapeHtml(r.specialItems || 'None')}</div>
+    </div>
+    <div class="detail-box">
+      <div class="detail-key">Reported Problems & Notes</div>
+      <div class="detail-val">${escapeHtml(r.notes || 'None')}</div>
+    </div>
+  `;
+  document.getElementById('detailModal').classList.add('open');
+}
+
+function openConnectModal() {
+  document.getElementById('scriptUrlInput').value = localStorage.getItem(STORAGE_URL_KEY) || '';
+  document.getElementById('connectModal').classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function closeModalOnBackdrop(e, id) {
+  if (e.target.id === id) closeModal(id);
+}
+
+function saveScriptUrl() {
+  const url = document.getElementById('scriptUrlInput').value.trim();
+  if (!url) {
+    showToast('Please paste a valid Apps Script URL');
+    return;
+  }
+  localStorage.setItem(STORAGE_URL_KEY, url);
+  closeModal('connectModal');
+  syncSheet();
+}
+
+function clearScriptUrl() {
+  localStorage.removeItem(STORAGE_URL_KEY);
+  localStorage.removeItem(STORAGE_CACHE_KEY);
+  state.rows = [...SAMPLE_DATA.rows];
+  state.schedule = [...SAMPLE_DATA.schedule];
+  state.reportDate = SAMPLE_DATA.reportDate;
+  document.getElementById('sourceLabel').textContent = 'Sample Data';
+  closeModal('connectModal');
+  populateCleanerDropdown();
+  render();
+  showToast('Reverted to sample data');
+}
+
+async function syncSheet(silent = false) {
+  const url = localStorage.getItem(STORAGE_URL_KEY);
+  if (!url) {
+    if (!silent) openConnectModal();
+    return;
+  }
+
+  try {
+    if (!silent) showToast('Syncing with Google Sheet...');
+    const res = await fetch(url, { method: 'GET' });
+    const json = await res.json();
+
+    if (Array.isArray(json.rows) && json.rows.length > 8) {
+      const dateCell = (json.rows[1] && json.rows[1][12]) || (json.rows[2] && json.rows[2][12]) || '';
+      const mapped = [];
+      for (let i = 8; i < json.rows.length; i++) {
+        const row = json.rows[i];
+        const prop = (row[1] || '').trim();
+        if (!prop || prop.toUpperCase().startsWith('TOTAL')) continue;
+        mapped.push({
+          property: prop,
+          cleaner: (row[2] || '').trim(),
+          status: (row[3] || 'PENDING').trim(),
+          timestamp: (row[4] || '').trim(),
+          doubleSet: (row[5] || '').trim(),
+          singleSet: (row[6] || '').trim(),
+          towelSet: (row[7] || '').trim(),
+          footTowel: (row[8] || '').trim(),
+          pillowCase: (row[9] || '').trim(),
+          supplies: (row[10] || '').trim(),
+          specialItems: (row[11] || '').trim(),
+          notes: (row[12] || '').trim(),
+          type: (row[13] || '').trim(),
+          readyFor: (row[14] || '').trim(),
+          bedDouble: (row[15] || '').trim(),
+          bedSingle: (row[16] || '').trim(),
+          bedBaby: (row[17] || '').trim(),
+          dirtyStuff: (row[18] || '').trim()
+        });
+      }
+
+      const schedMapped = [];
+      if (Array.isArray(json.schedule) && json.schedule.length > 1) {
+        for (let r = 1; r < json.schedule.length; r++) {
+          const sr = json.schedule[r];
+          const room = (sr[3] || sr[1] || sr[0] || '').trim();
+          const cleaner = (sr[2] || sr[0] || '').trim();
+          const note = (sr[7] || sr[4] || '').trim();
+          if (room) schedMapped.push({ cleaner, room, note });
+        }
+      }
+
+      if (mapped.length) {
+        state.rows = mapped;
+        if (schedMapped.length) state.schedule = schedMapped;
+        if (dateCell) state.reportDate = dateCell;
+        localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify({
+          rows: state.rows,
+          schedule: state.schedule,
+          reportDate: state.reportDate
+        }));
+        document.getElementById('sourceLabel').textContent = 'Live Google Sheet';
+        populateCleanerDropdown();
+        render();
+        if (!silent) showToast(`Synced ${mapped.length} properties`);
+      }
+    }
+  } catch (err) {
+    if (!silent) showToast('Sync failed — check Apps Script access');
+  }
+}
+
+function copyText(elementId) {
+  const el = document.getElementById(elementId);
+  const txt = el ? (el.value !== undefined ? el.value : el.textContent) : '';
+  copyRawText(txt);
+}
+
+function copyRawText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('Copied to clipboard!')).catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('Copied to clipboard!');
+  } catch (e) {
+    showToast('Unable to copy automatically');
+  }
+  document.body.removeChild(ta);
+}
+
+function openWhatsAppFromBox(elementId) {
+  const el = document.getElementById(elementId);
+  const txt = el ? el.textContent : '';
+  if (!txt) return;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function render() {
+  renderKPIs();
+  renderReportsCards();
+  renderAlertsTab();
+  buildWhatsAppMessages();
+  renderScheduleTab();
+}
+
+init();
+</script>
+</body>
+</html>
