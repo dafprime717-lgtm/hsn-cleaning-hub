@@ -1210,35 +1210,21 @@ function buildWhatsAppMessages() {
 
   const submittedRows = activeRows.filter(r => String(r.status).toUpperCase() === 'SUBMITTED');
   const submitLines = submittedRows.length
-    ? submittedRows.map(r => `• *${r.property}*
-   _${r.cleaner || 'STAFF'} | SUBMITTED_`).join('
-')
+    ? submittedRows.map(r => `• *${r.property}*\n   _${r.cleaner || 'STAFF'} | SUBMITTED_`).join('\n')
     : '• _No forms submitted yet_';
 
-  const submitMsg = `*FORM SUBMIT REPORT*
-${dateStr}
-
-${submitLines}
-
-*PLEASE SUBMIT THE FORM IF NOT SUBMITTED STILL.*`;
+  const submitMsg = `*FORM SUBMIT REPORT*\n${dateStr}\n\n${submitLines}\n\n*PLEASE SUBMIT THE FORM IF NOT SUBMITTED STILL.*`;
 
   const dirtyRows = activeRows.filter(isDirtyYes);
   const dirtyLines = dirtyRows.length
     ? dirtyRows.map(r => {
         const shortDate = (r.timestamp || '').split(' ')[0] || dateStr;
-        return `• *${r.property}*
-   _${r.cleaner || 'STAFF'} | ${shortDate} | DIRTY STUFF INSIDE_`;
-      }).join('
-')
+        return `• *${r.property}*\n   _${r.cleaner || 'STAFF'} | ${shortDate} | DIRTY STUFF INSIDE_`;
+      }).join('\n')
     : '• _No dirty stuff to pick up today_';
 
   const dirtyFooter = dirtyRows.length ? '*PICKUP NEEDED FOR DIRTY STUFF.*' : '*NO ACTION REQUIRED FOR PICKUP.*';
-  const dirtyMsg = `*DIRTY STUFF PICKUP REPORT*
-${dateStr}
-
-${dirtyLines}
-
-${dirtyFooter}`;
+  const dirtyMsg = `*DIRTY STUFF PICKUP REPORT*\n${dateStr}\n\n${dirtyLines}\n\n${dirtyFooter}`;
 
   document.getElementById('waSubmitPreview').textContent = submitMsg;
   document.getElementById('waDirtyPreview').textContent = dirtyMsg;
@@ -1276,11 +1262,7 @@ function renderScheduleTab() {
 
 function copyAllSchedule() {
   const lines = state.schedule.map(it => `• *${it.room || ''}* (${it.cleaner || ''})${it.note ? ` — _${it.note}_` : ''}`);
-  copyRawText(`*DAILY SCHEDULE*
-${state.reportDate}
-
-${lines.join('
-')}`);
+  copyRawText(`*DAILY SCHEDULE*\n${state.reportDate}\n\n${lines.join('\n')}`);
 }
 
 function openPropertyModal(encodedName) {
